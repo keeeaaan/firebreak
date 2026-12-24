@@ -1,32 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Firebreak logo">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Firebreak">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#171a22"/>
-      <stop offset="1" stop-color="#0b0d12"/>
+      <stop offset="0" stop-color="#1b1718"/>
+      <stop offset="0.55" stop-color="#0f0e11"/>
+      <stop offset="1" stop-color="#09090c"/>
     </linearGradient>
+    <radialGradient id="glow" cx="0.3" cy="0.22" r="0.85">
+      <stop offset="0" stop-color="#ff7a1f" stop-opacity="0.30"/>
+      <stop offset="0.55" stop-color="#ff5a12" stop-opacity="0.07"/>
+      <stop offset="1" stop-color="#ff5a12" stop-opacity="0"/>
+    </radialGradient>
     <linearGradient id="flame" x1="0.5" y1="0" x2="0.5" y2="1">
-      <stop offset="0" stop-color="#ffd166"/>
-      <stop offset="0.45" stop-color="#ff8a1f"/>
-      <stop offset="1" stop-color="#ef3e1b"/>
+      <stop offset="0" stop-color="#ffe08a"/>
+      <stop offset="0.42" stop-color="#ff9a3d"/>
+      <stop offset="1" stop-color="#ef471a"/>
+    </linearGradient>
+    <linearGradient id="core" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#fff7e4"/>
+      <stop offset="1" stop-color="#ffe2ae"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.05"/>
     </linearGradient>
     <clipPath id="squircle">
-      <rect x="4" y="4" width="120" height="120" rx="30"/>
+      <rect x="4" y="4" width="120" height="120" rx="31"/>
+    </clipPath>
+    <clipPath id="upper">
+      <polygon points="0,0 128,0 128,26.9 0,92.1"/>
+    </clipPath>
+    <clipPath id="lower">
+      <polygon points="0,105.1 128,39.9 128,128 0,128"/>
     </clipPath>
   </defs>
+
   <g clip-path="url(#squircle)">
     <rect x="4" y="4" width="120" height="120" fill="url(#bg)"/>
-    <circle cx="102" cy="26" r="46" fill="#ff6a1a" opacity="0.10"/>
-    <circle cx="24" cy="108" r="40" fill="#ffb020" opacity="0.08"/>
-    <!-- flame -->
-    <path d="M66 15c5 15 25 25 27 48 2 21-11 37-29 37-19 0-33-14-33-33 0-13 8-22 16-31 1 8 5 13 10 16-2-13 0-26 9-37z" fill="url(#flame)"/>
-    <path d="M64 62c8 7 12 14 12 22 0 8-5 14-12 14s-13-6-13-14c0-7 5-13 13-22z" fill="#fff3d6" opacity="0.85"/>
-    <!-- the break -->
-    <path d="M14 90 L112 48" stroke="#0d0f14" stroke-width="13" stroke-linecap="round"/>
-    <path d="M14 90 L112 48" stroke="#ffd166" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 9" opacity="0.9"/>
-    <!-- embers -->
-    <circle cx="101" cy="42" r="3.2" fill="#ffd166"/>
-    <circle cx="108" cy="60" r="2.4" fill="#ff8a1f"/>
-    <circle cx="94" cy="70" r="2" fill="#ffd166" opacity="0.8"/>
+    <rect x="4" y="4" width="120" height="120" fill="url(#glow)"/>
+    <!-- faint ember grid -->
+    <g stroke="#ffffff" stroke-opacity="0.035" stroke-width="0.75">
+      <path d="M4 44H124M4 68H124M4 92H124M36 4V124M60 4V124M84 4V124M104 4V124"/>
+    </g>
+
+    <!-- flame, sliced by the break -->
+    <g clip-path="url(#upper)">
+      <path d="M67 9 C69 24 83 33 90 46 C98 60 99 79 89 92 C81 102 70 107 59 107 C42 107 28 95 28 78 C28 64 36 53 45 43 C46 51 51 57 57 60 C55 45 58 26 67 9 Z" fill="url(#flame)"/>
+      <path d="M62 67 C69 73 76 80 76 88 C76 96 70 102 62 102 C54 102 48 96 48 88 C48 80 55 73 62 67 Z" fill="url(#core)" opacity="0.92"/>
+    </g>
+    <g clip-path="url(#lower)">
+      <path d="M67 9 C69 24 83 33 90 46 C98 60 99 79 89 92 C81 102 70 107 59 107 C42 107 28 95 28 78 C28 64 36 53 45 43 C46 51 51 57 57 60 C55 45 58 26 67 9 Z" fill="url(#flame)"/>
+      <path d="M62 67 C69 73 76 80 76 88 C76 96 70 102 62 102 C54 102 48 96 48 88 C48 80 55 73 62 67 Z" fill="url(#core)" opacity="0.92"/>
+    </g>
+
+    <!-- embers drifting across the break -->
+    <circle cx="97.5" cy="39.5" r="3.1" fill="#ffd166"/>
+    <circle cx="106.5" cy="47.5" r="2.1" fill="#ff9a3d"/>
+    <circle cx="100.5" cy="28.5" r="1.5" fill="#ffd166" opacity="0.85"/>
+    <circle cx="111.5" cy="38" r="1.2" fill="#ffb020" opacity="0.7"/>
   </g>
-  <rect x="4" y="4" width="120" height="120" rx="30" fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="1.5"/>
+
+  <rect x="4.75" y="4.75" width="118.5" height="118.5" rx="30.25" fill="none" stroke="url(#edge)" stroke-width="1.5"/>
 </svg>

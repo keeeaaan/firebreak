@@ -13,6 +13,9 @@
   <meta property="og:url" content="https://keeeaaan.github.io/firebreak/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -43,8 +46,8 @@
     <section class="hero" id="top">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="dot"></span> v0.1.0 · MIT · single Go binary · adb only</p>
-          <h1>Cut Fire OS loose from <span class="grad">Amazon's telemetry</span>.</h1>
+          <p class="eyebrow"><span class="dot"></span> Open source · MIT · Go single binary · adb only</p>
+          <h1>Cut Fire OS loose from Amazon's <em class="serif accent">telemetry</em>.</h1>
           <p class="lead">
             Firebreak de-Amazons a Fire TV Stick while keeping Alexa, the remote, streaming and Settings working.
             It is <strong>dry-run by default</strong>, never guesses package names, and <strong>proves the end state</strong>
@@ -63,7 +66,7 @@
           </div>
         </div>
         <figure class="hero-shot">
-          <img src="assets/demo.svg" alt="Terminal output of firebreak verify: nine checks pass on a Fire TV Stick 4K" width="1040" height="640">
+          <img src="assets/demo.svg" alt="Terminal output of firebreak verify: nine checks pass on a Fire TV Stick 4K" width="1040" height="620">
           <figcaption>Real output shape from <code>firebreak verify</code>. Addresses are placeholders.</figcaption>
         </figure>
       </div>
@@ -210,7 +213,7 @@
       <div class="wrap twin-grid">
         <div>
           <p class="kicker">Twinning</p>
-          <h2>Make the second Stick <span class="grad">actually</span> match the first.</h2>
+          <h2>Make the second Stick <em class="serif accent">actually</em> match the first.</h2>
           <p>
             “Same as the other Stick” is a diff between live devices, not a list typed from memory.
             Firebreak reads third-party packages, versions and APK paths from the source, pulls the APKs from it,
