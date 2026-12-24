@@ -1,6 +1,6 @@
 # Twinning Sticks
 
-`firebreak twin -s <source> -d <target>` makes the target's third-party apps (and optionally app data) match the source. It is how a second Fire TV Stick went from a manual clone to the same home screen, icon order, widgets and Continue Watching list as the first.
+`firebreak twin -s <source> -d <target>` makes the target's third-party apps, and optionally their data, match the source. It's what took my second Fire TV Stick from "roughly copied by hand" to the same home screen, icon order, wallpaper, widgets and Continue Watching list as the first.
 
 ## Dry run first
 
@@ -16,7 +16,7 @@ The dry run scans both Sticks read-only and prints:
 - **version drift** — apps present on both sides with different versions (reported, never changed);
 - app data that would be migrated, and whether temporary root is live on both Sticks.
 
-Nothing changes without `--yes`.
+Nothing changes without `--yes`. Read the dry run; it's short.
 
 ## Apps
 
@@ -27,9 +27,9 @@ For every third-party app on the source that is not present on the target (and n
 3. `adb -s <target> install -r <apk>` (or `install-multiple -r` for splits).
 4. Reads `versionName` back from the target and compares it with the source's.
 
-APKs always come from the source Stick — never from the internet — so "same as the other Stick" is literally true. Apps in `--exclude` are skipped entirely (for example a work app you don't want copied).
+APKs always come off the source Stick, never from the internet, so "same as the other Stick" is literally true. Anything in `--exclude` is skipped completely — a work app you don't want on the TV, say.
 
-Version drift is normal. In testing, one Stick had SmartTube 32.99, a newer Netflix, Disney+ and ITV build than the other. Firebreak does not sync versions and never downgrades (`INSTALL_FAILED_VERSION_DOWNGRADE` is refused on these devices even with `-d`).
+Version drift is normal. Mine ended up with SmartTube 32.99 on one Stick and 32.80 on the other, plus different Netflix, Disney+ and ITV builds. Firebreak reports it and leaves it alone; it never downgrades (`INSTALL_FAILED_VERSION_DOWNGRADE` is refused on these devices even with `-d`).
 
 ## App data (`--data`)
 
@@ -42,7 +42,7 @@ firebreak twin -s 192.168.1.50:5555 -d 192.168.1.51:5555 \
   --data com.nuvio.tv,com.techgenius.tvoslauncher --yes --reboot
 ```
 
-> Run the two `root` commands one after the other and keep both sessions fresh — temporary root drops on reboot and GhostLock is flaky. Close any app you are migrating before running twin.
+> Run the two `root` commands one after the other and don't hang about — root drops on reboot and GhostLock is flaky. Close whatever app you're migrating first.
 
 ### What is copied
 
@@ -78,7 +78,7 @@ Never copied: `cache/`, `code_cache/`, `lib/` (symlink), and anything outside th
 
 ### Why uid and restorecon matter
 
-UIDs differ per device. In the reference pair, Nuvio was uid 10219 on the source and 10060 on the target; tvOS Launcher was 10124 vs 10214. Restoring numeric ownership from a tar would leave files owned by the wrong app (or nobody), and SELinux labels would be wrong. Hence: extract, then re-own to the target's uid, then relabel. Root is required for all of it.
+UIDs differ per device. On my pair Nuvio was uid 10219 on the source and 10060 on the target; tvOS Launcher was 10124 and 10214. Untarring the archive as-is would leave the files owned by the wrong app (or nobody) with the wrong SELinux labels. So Firebreak extracts, chowns to the target's own uid, chmods 700, and runs `restorecon`. All of which is why it needs root at both ends.
 
 ### What a restore brought across
 
@@ -93,8 +93,8 @@ Reboot the target (or pass `--reboot`). After boot, the Fire OS "We cannot detec
 
 ## Limitations
 
-- **Root on both sides** for `--data`; the command fails clearly if either side lacks uid 0.
-- **Downgrades and version sync are not performed.** Only missing apps are installed.
-- **Split APKs** are installed with `install-multiple`; a split that depends on device-specific ABI or locale config may still be rejected by the target's package installer, in which case Firebreak records the failure and continues.
-- **System apps** (preinstalled, not in `pm list packages -3`) are not copied as apps; a package can still be passed to `--data` if it has data directories.
-- **Failure cleanup:** if a package fails mid-way, its archive and script are still removed from both devices by the deferred cleanup paths.
+- `--data` needs root live on both Sticks; if either side isn't uid 0, the command says so and stops.
+- Only missing apps are installed. Versions are never synced or downgraded.
+- Split APKs go on with `install-multiple`. A split tied to a different ABI or locale can still be rejected by the target's installer; Firebreak notes the failure and carries on with the rest.
+- System apps (anything not in `pm list packages -3`) aren't copied as apps. You can still pass one to `--data` if it has data directories.
+- If a package fails halfway through, its tar and script are still cleaned up on both devices.

@@ -1,13 +1,13 @@
 # Contributing to Firebreak
 
-Thanks for wanting to help. Firebreak touches system software on other people's devices, so the bar for changes is: **small, reviewable, safe by default, and tested**.
+Thanks for wanting to help. Firebreak removes system software from other people's Sticks, so the bar for changes is simple: **small, reviewable, safe by default, and tested**.
 
 ## Ground rules
 
 - **Be decent.** Harassment, piracy talk, and "just disable the check" patches are not welcome.
-- **No exploit binaries, Amazon APKs or firmware in PRs.** Firebreak orchestrates tools like GhostLock; it does not ship them.
+- **No exploit binaries, Amazon APKs or firmware in PRs.** Firebreak wraps tools like GhostLock; it doesn't ship them.
 - **No secrets or personal data in commits.** That includes LAN IPs, device serials, MAC addresses, account names, work app APKs, and backup snapshots. Use `192.168.1.50` style placeholders in docs and tests.
-- **Safety rails are not negotiable.** A PR that lets `apply` run on an unmatched device, removes the `--yes` requirement, lets `remove` intersect `core_keep`, or drops the flush wait will be declined unless there is a very good, documented reason.
+- **Safety rails aren't up for trade.** A PR that lets `apply` run on an unmatched device, drops the `--yes` requirement, lets `remove` overlap `core_keep`, or skips the flush wait needs a very good reason and a live device to prove it on. Usually it's a no.
 
 ## Development
 

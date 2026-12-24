@@ -1,6 +1,6 @@
 # How Firebreak works
 
-Firebreak is orchestration around `adb` with three habits borrowed from a manual de-Amazoning run that was repeated on two Fire TV Stick 4K units:
+Firebreak is mostly orchestration around `adb`, built on three habits that came out of doing this by hand on two Fire TV Stick 4K units and getting things wrong the first time:
 
 1. **Look before touching.** Every command starts from a live scan; nothing is typed from memory.
 2. **Change only the difference.** Phases are idempotent; an already-clean device gets "Nothing to do".
@@ -123,7 +123,7 @@ Exit code: `0` when no check fails, `1` otherwise. `verify --json` returns the s
 
 - **UIDs differ per device.** Never restore numeric ownership across Sticks; Firebreak always looks up the target's own uid and runs `restorecon -RF`.
 - **Zero-byte pushes happen** if a device reboots mid-transfer (the flaky root session). Both `tar` and restore verify on-device/on-disk sizes before trusting an archive.
-- **`com.amazon.dcp` is excluded from `remove`.** One of our Sticks kept it, the other had it removed, and both behave the same for Alexa and account features. Keeping it is the conservative choice; the DCP contract libraries, IMP and identity packages stay in `core_keep` either way.
+- **`com.amazon.dcp` is excluded from `remove`.** One of my Sticks kept it, the other had it removed, and both behave the same for Alexa and account features. Keeping it is the choice that can't go wrong; the DCP contract libraries, IMP and identity packages stay in `core_keep` either way.
 - **Version drift is normal.** The two test Sticks had different SmartTube (32.80 vs 32.99), ITV, Netflix and Disney+ versions. Twin reports drift and leaves apps alone; it never forces a downgrade.
 - **Settings hub order.** Install the hub before disabling the dummy Settings handler. The documented order (apply → apps → root → apply) guarantees `android.settings.SETTINGS` never points at nothing.
 - **`firebreak` ignores stray devices on purpose.** With more than one adb device online you must pass `-s`. The only exception is `twin`, which always needs both `-s` and `-d`.
