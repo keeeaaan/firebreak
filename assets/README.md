@@ -3,7 +3,8 @@
 | File | Used for |
 |---|---|
 | `logo.svg` | App icon / favicon: a flame sliced by a diagonal firebreak, embers drifting across the gap |
-| `banner.svg` | README and social preview hero (1280×440) |
+| `banner.svg` | README hero (1280×440) |
+| `banner.png` | 2× raster of the banner for social cards (`og:image`, 2560×880) |
 | `demo.svg` | Terminal illustration for `firebreak verify` + `firebreak twin` (1040×620) |
 
 ## Typography

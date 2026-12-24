@@ -31,7 +31,7 @@ jobs:
         run: |
           mkdir -p _site/assets
           cp -R site/. _site/
-          cp assets/logo.svg assets/banner.svg assets/demo.svg _site/assets/
+          cp assets/logo.svg assets/banner.svg assets/banner.png assets/demo.svg _site/assets/
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
