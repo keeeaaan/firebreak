@@ -1,0 +1,18 @@
+# build output
+/bin/
+/dist/
+/_site/
+
+# local snapshots and backups (contain device details — never commit)
+firebreak-backup-*/
+firebreak-twin-backup-*/
+*.state.json
+before.json
+after.json
+
+# editors / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

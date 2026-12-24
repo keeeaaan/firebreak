@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 640" width="1040" height="640" role="img" aria-label="Terminal screenshot: firebreak verify passing all nine checks">
+  <defs>
+    <linearGradient id="term" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#141821"/>
+      <stop offset="1" stop-color="#0c0f15"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.04"/>
+    </linearGradient>
+  </defs>
+  <rect width="1040" height="640" fill="none"/>
+  <g filter="url(#shadow)">
+    <rect x="20" y="20" width="1000" height="600" rx="16" fill="url(#term)"/>
+    <rect x="20" y="20" width="1000" height="600" rx="16" fill="none" stroke="url(#edge)" stroke-width="1.5"/>
+  </g>
+  <!-- title bar -->
+  <rect x="20" y="20" width="1000" height="40" rx="16" fill="#1b202b"/>
+  <rect x="20" y="44" width="1000" height="16" fill="#1b202b"/>
+  <line x1="20" y1="60" x2="1020" y2="60" stroke="#ffffff" stroke-opacity="0.07"/>
+  <circle cx="48" cy="40" r="6" fill="#ff5f57"/>
+  <circle cx="68" cy="40" r="6" fill="#febc2e"/>
+  <circle cx="88" cy="40" r="6" fill="#28c840"/>
+  <text x="520" y="45" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#7b8496">firebreak — verify</text>
+
+  <g font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5">
+    <text x="52" y="96" fill="#5c667a">$</text>
+    <text x="72" y="96" fill="#e9edf5">firebreak verify -s 192.168.1.50:5555</text>
+
+    <text x="52" y="140" fill="#ff9a3d" font-weight="700">█ Firebreak verify</text>
+    <text x="52" y="168" fill="#78829a">device</text>
+    <text x="128" y="168" fill="#c9d1e0">192.168.1.50:5555 · AFTMM (NS6711 / 5908N)</text>
+    <text x="52" y="188" fill="#78829a">profile</text>
+    <text x="128" y="188" fill="#c9d1e0">mantis-ns6711</text>
+
+    <g fill="#3ddc84" font-weight="700">
+      <text x="52" y="226">✓</text>
+      <text x="52" y="252">✓</text>
+      <text x="52" y="278">✓</text>
+      <text x="52" y="304">✓</text>
+      <text x="52" y="330">✓</text>
+      <text x="52" y="356">✓</text>
+      <text x="52" y="382">✓</text>
+      <text x="52" y="408">✓</text>
+      <text x="52" y="434">✓</text>
+    </g>
+    <g fill="#e9edf5">
+      <text x="78" y="226">profile match</text>
+      <text x="78" y="252">removal list</text>
+      <text x="78" y="278">Amazon package ceiling</text>
+      <text x="78" y="304">privacy settings</text>
+      <text x="78" y="330">Settings hub</text>
+      <text x="78" y="356">Home screen</text>
+      <text x="78" y="382">required apps</text>
+      <text x="78" y="408">temporary root</text>
+      <text x="78" y="434">ADB over network</text>
+    </g>
+    <g fill="#78829a">
+      <text x="248" y="226">— mantis-ns6711 · AFTMM · NS6711 / 5908N · API 25</text>
+      <text x="248" y="252">— all 111 listed packages are uninstalled for user 0</text>
+      <text x="248" y="278">— 61 Amazon packages enabled (limit 62)</text>
+      <text x="248" y="304">— all 9 settings match</text>
+      <text x="248" y="330">— android.settings.SETTINGS → com.kj.fstvsettings/.SettingsHubActivity</text>
+      <text x="248" y="356">— HOME → com.techgenius.tvoslauncher/.MainActivity</text>
+      <text x="248" y="382">— all required core apps are installed</text>
+      <text x="248" y="408">— no root shell (temporary root is dropped)</text>
+      <text x="248" y="434">— adb_enabled=1, tcp port 5555</text>
+    </g>
+
+    <rect x="52" y="466" width="936" height="1" fill="#ffffff" fill-opacity="0.07"/>
+    <text x="52" y="508" fill="#3ddc84" font-weight="700">PASS</text>
+    <text x="104" y="508" fill="#c9d1e0">9 passed · 0 warnings · 0 failed</text>
+
+    <text x="52" y="558" fill="#5c667a">$</text>
+    <text x="72" y="558" fill="#e9edf5">firebreak twin -s 192.168.1.50:5555 -d 192.168.1.51:5555 --data com.nuvio.tv</text>
+    <text x="72" y="582" fill="#78829a">→ apps pulled from the source Stick · state tarred as root · restored with the target's uid + restorecon</text>
+    <rect x="52" y="564" width="9" height="18" fill="#ff9a3d"/>
+  </g>
+</svg>

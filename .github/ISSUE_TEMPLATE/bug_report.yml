@@ -1,0 +1,52 @@
+name: Bug report
+description: Something in Firebreak did not behave as documented
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. **Remove LAN IPs, serials, MAC addresses and account names** from anything you paste. For security-sensitive issues, use private vulnerability reporting instead (see SECURITY.md).
+  - type: input
+    id: version
+    attributes:
+      label: Firebreak version
+      description: Output of `firebreak version`
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device / Fire OS build
+      description: Model, codename, `ro.build.display.id` and API level (visible in `firebreak scan`)
+      placeholder: AFTMM / mantis / NS6711 / API 25
+    validations:
+      required: true
+  - type: dropdown
+    id: command
+    attributes:
+      label: Command
+      options: [scan, plan, apply, root, apps, twin, verify, profile, devices/connect, other]
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: Paste the relevant output (scrubbed of personal data)
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I removed LAN IPs, serials, MAC addresses and account names from this report
+          required: true
+        - label: This is not a security vulnerability (those go through SECURITY.md)
+          required: true

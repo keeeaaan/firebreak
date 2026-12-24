@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.kj.fstvsettings"
+    android:versionCode="1"
+    android:versionName="1.0">
+    <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="25" />
+    <application
+        android:label="TV Settings"
+        android:theme="@android:style/Theme.Material"
+        android:allowBackup="false">
+        <activity
+            android:name=".SettingsHubActivity"
+            android:label="TV Settings"
+            android:exported="true">
+            <intent-filter android:priority="1000">
+                <action android:name="android.settings.SETTINGS" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

@@ -1,0 +1,57 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Test before releasing
+        run: go test ./...
+
+      - name: Build cross-platform binaries
+        run: |
+          set -euo pipefail
+          VERSION="${GITHUB_REF_NAME}"
+          COMMIT="$(git rev-parse --short HEAD)"
+          DATE="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          LDFLAGS="-s -w -X github.com/keeeaaan/firebreak/internal/cli.Version=${VERSION} -X github.com/keeeaaan/firebreak/internal/cli.Commit=${COMMIT} -X github.com/keeeaaan/firebreak/internal/cli.Date=${DATE}"
+          rm -rf dist && mkdir -p dist
+          for target in linux/amd64 linux/arm64 linux/arm darwin/amd64 darwin/arm64 windows/amd64 windows/arm64; do
+            os="${target%/*}"; arch="${target#*/}"
+            ext=""; [ "$os" = "windows" ] && ext=".exe"
+            name="firebreak_${VERSION}_${os}_${arch}"
+            mkdir -p "dist/${name}"
+            if [ "$arch" = "arm" ]; then export GOARM=7; else unset GOARM || true; fi
+            CGO_ENABLED=0 GOOS="$os" GOARCH="$arch" go build -trimpath -ldflags "$LDFLAGS" -o "dist/${name}/firebreak${ext}" .
+            cp README.md LICENSE "dist/${name}/"
+            if [ "$os" = "windows" ]; then
+              (cd dist && zip -qr "${name}.zip" "${name}")
+            else
+              (cd dist && tar -czf "${name}.tar.gz" "${name}")
+            fi
+            rm -rf "dist/${name}"
+          done
+          (cd dist && sha256sum *.tar.gz *.zip > SHA256SUMS)
+          ls -lh dist
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" dist/* \
+            --title "Firebreak ${GITHUB_REF_NAME}" \
+            --generate-notes

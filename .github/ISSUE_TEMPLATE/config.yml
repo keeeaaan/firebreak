@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Getting started & command reference
+    url: https://github.com/keeeaaan/firebreak/blob/main/README.md
+    about: Install, quick start, commands, safety model and honest limits
+  - name: How it works
+    url: https://github.com/keeeaaan/firebreak/blob/main/docs/how-it-works.md
+    about: Phases, parsing, root orchestration and the 25-second flush wait
+  - name: Report a security issue privately
+    url: https://github.com/keeeaaan/firebreak/security/advisories/new
+    about: Please do not open a public issue for security-sensitive reports

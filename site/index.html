@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Firebreak — cut Fire OS loose from Amazon's telemetry</title>
+  <meta name="description" content="A privacy-first, verification-first CLI that de-Amazons Fire TV Sticks while keeping Alexa, the remote and streaming working — and twins your finished Stick onto another. Dry-run by default. MIT.">
+  <meta name="theme-color" content="#0b0d12">
+  <meta property="og:title" content="Firebreak — cut Fire OS loose from Amazon's telemetry">
+  <meta property="og:description" content="De-Amazon a Fire TV Stick, verify the result, twin it onto another. Dry-run by default, temporary root only, no exploit binaries bundled.">
+  <meta property="og:image" content="https://keeeaaan.github.io/firebreak/assets/banner.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://keeeaaan.github.io/firebreak/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="Firebreak home">
+        <img src="assets/logo.svg" alt="" width="34" height="34">
+        <span>Firebreak</span>
+      </a>
+      <nav aria-label="Sections">
+        <a href="#how">How it works</a>
+        <a href="#stays">What stays</a>
+        <a href="#safety">Safety</a>
+        <a href="#twin">Twin</a>
+        <a href="#commands">Commands</a>
+        <a href="#limits">Limits</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn ghost small" href="https://github.com/keeeaaan/firebreak" rel="noopener">GitHub ↗</a>
+        <a class="btn primary small" href="https://github.com/keeeaaan/firebreak/releases/latest" rel="noopener">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot"></span> v0.1.0 · MIT · single Go binary · adb only</p>
+          <h1>Cut Fire OS loose from <span class="grad">Amazon's telemetry</span>.</h1>
+          <p class="lead">
+            Firebreak de-Amazons a Fire TV Stick while keeping Alexa, the remote, streaming and Settings working.
+            It is <strong>dry-run by default</strong>, never guesses package names, and <strong>proves the end state</strong>
+            instead of trusting exit codes. Then it can <strong>twin</strong> your finished Stick onto another.
+          </p>
+          <div class="cta">
+            <a class="btn primary" href="#quickstart">Get started</a>
+            <a class="btn ghost" href="https://github.com/keeeaaan/firebreak" rel="noopener">Read the source ↗</a>
+            <a class="btn ghost" href="https://github.com/keeeaaan/firebreak/tree/main/docs" rel="noopener">Docs ↗</a>
+          </div>
+          <div class="badges" aria-label="Project badges">
+            <a href="https://github.com/keeeaaan/firebreak/actions/workflows/ci.yml"><img alt="CI status" src="https://github.com/keeeaaan/firebreak/actions/workflows/ci.yml/badge.svg"></a>
+            <a href="https://github.com/keeeaaan/firebreak/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/keeeaaan/firebreak?color=ff8a1f&label=release"></a>
+            <img alt="MIT licence" src="https://img.shields.io/badge/license-MIT-3ddc84.svg">
+            <img alt="No telemetry" src="https://img.shields.io/badge/telemetry-none-8b5cf6.svg">
+          </div>
+        </div>
+        <figure class="hero-shot">
+          <img src="assets/demo.svg" alt="Terminal output of firebreak verify: nine checks pass on a Fire TV Stick 4K" width="1040" height="640">
+          <figcaption>Real output shape from <code>firebreak verify</code>. Addresses are placeholders.</figcaption>
+        </figure>
+      </div>
+
+      <div class="wrap stats" aria-label="Numbers from the reference Sticks">
+        <div class="stat"><b>111</b><span>Amazon packages removed for user 0</span></div>
+        <div class="stat"><b>51</b><span>of them need a temporary-root session</span></div>
+        <div class="stat"><b>9</b><span>privacy settings written and read back</span></div>
+        <div class="stat"><b>61–62</b><span>Amazon packages kept enabled: Alexa, remote, account, Settings</span></div>
+        <div class="stat"><b>9 / 9</b><span>verification checks passing on both reference Sticks</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="wrap">
+        <p class="kicker">How it works</p>
+        <h2>Look first. Change the difference. Prove the result.</h2>
+        <p class="section-lead">
+          Firebreak came out of a real de-Amazoning run that was repeated twice on two Fire TV Stick 4K units.
+          Every command begins with a live scan, and the plan is something you can read before anything changes.
+        </p>
+        <div class="cards four">
+          <article class="card">
+            <span class="num">01</span>
+            <h3>Scan</h3>
+            <p>One read-only snapshot: props, build, enabled/disabled packages, third-party apps with versions and uids, privacy settings, Settings/Home resolvers, root state. JSON in, JSON out.</p>
+            <code class="snippet">firebreak scan -s &lt;ip&gt;:5555 -o before.json</code>
+          </article>
+          <article class="card">
+            <span class="num">02</span>
+            <h3>Plan</h3>
+            <p>A plain diff against a validated profile: packages still present, which need root, settings that differ, missing apps, resolver mismatches. Nothing is written to the Stick.</p>
+            <code class="snippet">firebreak plan -s &lt;ip&gt;:5555</code>
+          </article>
+          <article class="card">
+            <span class="num">03</span>
+            <h3>Apply</h3>
+            <p>Only with <code>--yes</code>. Snapshot first, then settings, shell-safe uninstalls, root-only sweeps, Settings handler and home. Idempotent: an already-clean Stick says “Nothing to do”.</p>
+            <code class="snippet">firebreak apply -s &lt;ip&gt;:5555 --yes</code>
+          </article>
+          <article class="card">
+            <span class="num">04</span>
+            <h3>Verify</h3>
+            <p>Nine assertions through Android's own tools: removal list, Amazon package ceiling, every setting, the Settings resolver, the home screen, required apps, root dropped, ADB reachable.</p>
+            <code class="snippet">firebreak verify -s &lt;ip&gt;:5555</code>
+          </article>
+        </div>
+
+        <div class="callout">
+          <div>
+            <h3>The 25-second rule</h3>
+            <p>
+              Fire OS's PackageManager writes <code>package-restrictions.xml</code> lazily (~10 s). Reboot too soon after
+              <code>pm uninstall --user 0</code> and packages come back — the App Store did exactly that in the original run.
+              Firebreak always runs <code>sync</code>, waits 25 seconds and only then reports success or reboots.
+            </p>
+          </div>
+          <div class="callout-badge">built&nbsp;in</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="stays">
+      <div class="wrap">
+        <p class="kicker">What stays</p>
+        <h2>Kept on purpose — and enforced by validation.</h2>
+        <p class="section-lead">
+          A profile lists packages to remove <em>and</em> a <code>core_keep</code> list that must never overlap it.
+          If someone edits the removal list to include Alexa, the remote, the keyboard or the account stack, Firebreak refuses to load the profile at all.
+        </p>
+        <div class="chips" aria-label="Packages kept on purpose">
+          <span class="chip accent">com.amazon.vizzini <small>Alexa</small></span>
+          <span class="chip accent">com.amazon.vizzini.ftvcds <small>Alexa</small></span>
+          <span class="chip">com.amazon.imp <small>identity</small></span>
+          <span class="chip">com.amazon.dcp <small>DCP</small></span>
+          <span class="chip">com.amazon.dcp.contracts.library <small>DCP</small></span>
+          <span class="chip">com.amazon.identity.auth.device.authorization <small>auth</small></span>
+          <span class="chip accent">com.amazon.fireinputdevices <small>remote</small></span>
+          <span class="chip accent">com.amazon.autopairservice <small>remote</small></span>
+          <span class="chip accent">com.amazon.tv.ime <small>keyboard</small></span>
+          <span class="chip">com.amazon.device.bluetoothpa <small>Bluetooth</small></span>
+          <span class="chip accent">com.amazon.tv.settings.v2 <small>Settings</small></span>
+          <span class="chip">com.amazon.webview.chromium <small>WebView</small></span>
+          <span class="chip">com.amazon.providers.tv <small>framework</small></span>
+          <span class="chip">com.amazon.firetv.youtube <small>YouTube</small></span>
+        </div>
+        <div class="two-col">
+          <div>
+            <h3>Removed instead</h3>
+            <p>Store, OTA updater, remote device management, telemetry and metrics, crash/log uploaders, ad services, shopping, onboarding, the stock launcher and the stock Settings stub. 51 of the 111 are protected and need temporary root; 60 go over plain ADB.</p>
+          </div>
+          <div>
+            <h3>Replaced on the surface</h3>
+            <p>tvOS Launcher becomes home. The <strong>Firebreak TV Settings hub</strong> (bundled in the binary, source included) keeps the Settings button working. <strong>Beeb</strong> replaces BBC iPlayer, which cannot play without the removed App Store.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="safety">
+      <div class="wrap">
+        <p class="kicker">Safety is the feature</p>
+        <h2>Small rails, enforced in code — not just promised in docs.</h2>
+        <div class="cards three">
+          <article class="card soft">
+            <div class="ico">◐</div>
+            <h3>Dry-run by default</h3>
+            <p><code>apply</code>, <code>apps</code> and <code>twin</code> change nothing without <code>--yes</code>. <code>scan</code>, <code>plan</code> and <code>verify</code> are read-only. The plan is printed before any write.</p>
+          </article>
+          <article class="card soft">
+            <div class="ico">◇</div>
+            <h3>Profile match or nothing</h3>
+            <p><code>apply</code> refuses unless model, codename, build prefix, API level and fingerprint all match. More than one adb device online? You must pick one with <code>-s</code>.</p>
+          </article>
+          <article class="card soft">
+            <div class="ico">⛨</div>
+            <h3>No exploit binaries</h3>
+            <p>Firebreak ships no exploit code. <code>root</code> runs <code>root.sh</code> from an upstream GhostLock checkout <em>you</em> built, and never touches preloader, LK, downgrade or kamakiri paths.</p>
+          </article>
+          <article class="card soft">
+            <div class="ico">⟲</div>
+            <h3>Snapshot first</h3>
+            <p>Every changing <code>apply --yes</code> writes <code>state.json</code> and <code>plan.txt</code> with per-package rollback commands. <code>twin</code> backs up the target's existing app data before overwriting it.</p>
+          </article>
+          <article class="card soft">
+            <div class="ico">⌘</div>
+            <h3>Scripts are pushed, not quoted</h3>
+            <p>Root work is written to a script, pushed to <code>/data/local/tmp/firebreak-*.sh</code>, run via <code>su -c "sh …"</code> and removed. Package and component names are regex-validated before they enter any script.</p>
+          </article>
+          <article class="card soft">
+            <div class="ico">✓</div>
+            <h3>Results, not exit codes</h3>
+            <p>Installs check for <code>Success</code> and the expected version; settings are read back; uninstalls are parsed per package; archives are size-checked; <code>verify</code> asserts the end state and exits non-zero on failure.</p>
+          </article>
+        </div>
+        <p class="fine">
+          No telemetry, no analytics, no phone-home. Snapshots stay local. Firebreak is for your own devices — see
+          <a href="https://github.com/keeeaaan/firebreak#honest-limits" rel="noopener">Honest limits</a> before you start.
+        </p>
+      </div>
+    </section>
+
+    <section class="section alt" id="twin">
+      <div class="wrap twin-grid">
+        <div>
+          <p class="kicker">Twinning</p>
+          <h2>Make the second Stick <span class="grad">actually</span> match the first.</h2>
+          <p>
+            “Same as the other Stick” is a diff between live devices, not a list typed from memory.
+            Firebreak reads third-party packages, versions and APK paths from the source, pulls the APKs from it,
+            and installs what the target is missing.
+          </p>
+          <p>
+            With <code>--data</code>, it tars only <code>shared_prefs</code>, <code>files</code>, <code>no_backup</code> and
+            <code>databases</code> — never the 1.6 GB of caches — and restores them on the target with the target's
+            <em>own</em> uid plus <code>restorecon</code>. That is how Continue Watching, addon manifests, icon order,
+            wallpaper and widgets came across.
+          </p>
+          <ul class="ticks">
+            <li>APKs always come from the source Stick, never from the internet</li>
+            <li>Versions are reported as drift, never forced or downgraded</li>
+            <li>Target's existing app data is backed up locally first</li>
+            <li>0-byte archives are refused, not restored</li>
+            <li><code>--exclude</code> keeps personal or work apps out of the copy</li>
+          </ul>
+        </div>
+        <div class="code-card">
+          <div class="code-head"><span></span><span></span><span></span><em>twin</em></div>
+          <pre><code><span class="c"># read-only dry run</span>
+<span class="p">$</span> firebreak twin -s <span class="ip">192.168.1.50:5555</span> -d <span class="ip">192.168.1.51:5555</span> \
+    --exclude com.example.personalapp \
+    --data com.nuvio.tv,com.techgenius.tvoslauncher
+
+<span class="g">✓</span> no apps are missing on the target
+<span class="m">›</span> migrate data for com.nuvio.tv: shared_prefs, files,
+  no_backup, databases (no cache) → restore with target uid
+<span class="y">▲</span> data migration needs a live temporary-root session on BOTH
+
+<span class="c"># root both, then apply and reboot</span>
+<span class="p">$</span> firebreak twin -s <span class="ip">192.168.1.50:5555</span> -d <span class="ip">192.168.1.51:5555</span> \
+    --exclude com.example.personalapp \
+    --data com.nuvio.tv,com.techgenius.tvoslauncher --yes --reboot</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="commands">
+      <div class="wrap">
+        <p class="kicker">Commands</p>
+        <h2>A small surface, easy to audit.</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Command</th><th scope="col">What it does</th><th scope="col">Changes device?</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>firebreak devices</code></td><td>List adb devices</td><td><span class="pill no">No</span></td></tr>
+              <tr><td><code>firebreak connect &lt;ip&gt;</code></td><td><code>adb connect</code>, default port 5555</td><td><span class="pill no">No</span></td></tr>
+              <tr><td><code>firebreak scan</code></td><td>Read-only snapshot; <code>-o FILE</code>, <code>--json</code></td><td><span class="pill no">No</span></td></tr>
+              <tr><td><code>firebreak plan</code></td><td>Exact diff against the profile; <code>--json</code></td><td><span class="pill no">No</span></td></tr>
+              <tr><td><code>firebreak apply</code></td><td>Settings, uninstalls, components, home; snapshot, flush wait, optional <code>--reboot</code></td><td><span class="pill yes">Only with --yes</span></td></tr>
+              <tr><td><code>firebreak root</code></td><td>Run your GhostLock build, wait for uid 0</td><td><span class="pill root">Temp root</span></td></tr>
+              <tr><td><code>firebreak apps</code></td><td>Hub (bundled) + apps from official URLs; never downgrades</td><td><span class="pill yes">Only with --yes</span></td></tr>
+              <tr><td><code>firebreak twin</code></td><td>Copy missing apps and optionally app data from a source Stick</td><td><span class="pill yes">Only with --yes</span></td></tr>
+              <tr><td><code>firebreak verify</code></td><td>Nine checks; exit 1 on failure; <code>--json</code></td><td><span class="pill no">No</span></td></tr>
+              <tr><td><code>firebreak profile</code></td><td>Inspect embedded or custom profiles</td><td><span class="pill no">No</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine">Common flags: <code>-s, --serial</code> · <code>--profile &lt;id&gt;</code> · <code>--profile-file &lt;path&gt;</code> · <code>--no-color</code>. Exit codes: 0 ok, 1 error/verification failed, 2 usage.</p>
+      </div>
+    </section>
+
+    <section class="section alt" id="quickstart">
+      <div class="wrap quick-grid">
+        <div>
+          <p class="kicker">Quick start</p>
+          <h2>From stock Stick to verified in one sitting.</h2>
+          <ol class="steps">
+            <li><strong>Enable ADB debugging</strong> on the Stick (Settings → My Fire TV → Developer options) and note its IP.</li>
+            <li><strong>Install Firebreak</strong> from <a href="https://github.com/keeeaaan/firebreak/releases/latest" rel="noopener">Releases</a>, or <code>go install github.com/keeeaaan/firebreak@latest</code>. You need <code>adb</code> on your <code>PATH</code>.</li>
+            <li><strong>Connect and look:</strong> <code>firebreak connect …</code>, <code>scan</code>, <code>plan</code>.</li>
+            <li><strong>Apply</strong> privacy settings and the 60 shell-safe uninstalls, then install the core apps.</li>
+            <li><strong>Build GhostLock</strong> for <code>mantis</code> yourself, run <code>firebreak root</code>, then <code>apply --yes</code> again for the 51 protected packages, the Settings handler and home.</li>
+            <li><strong>Reboot, wait ~20 s, verify.</strong> Exit code 0 means every check passed.</li>
+          </ol>
+        </div>
+        <div class="code-card">
+          <div class="code-head"><span></span><span></span><span></span><em>quick start</em></div>
+          <pre><code><span class="c"># 1. look — nothing is changed</span>
+<span class="p">$</span> firebreak connect <span class="ip">192.168.1.50:5555</span>
+<span class="p">$</span> firebreak scan  -s <span class="ip">192.168.1.50:5555</span> -o before.json
+<span class="p">$</span> firebreak plan  -s <span class="ip">192.168.1.50:5555</span>
+
+<span class="c"># 2. shell-safe pass + apps (hub is bundled)</span>
+<span class="p">$</span> firebreak apply -s <span class="ip">192.168.1.50:5555</span> --yes
+<span class="p">$</span> firebreak apps  -s <span class="ip">192.168.1.50:5555</span> --yes
+
+<span class="c"># 3. temporary root via your own GhostLock build</span>
+<span class="p">$</span> git clone --depth 1 --branch 4.4 \
+    https://github.com/R0rt1z2/GhostLock.git
+<span class="p">$</span> (cd GhostLock &amp;&amp; PROJECT=mantis ./makedist.sh)
+<span class="p">$</span> firebreak root -s <span class="ip">192.168.1.50:5555</span> \
+    --ghostlock-dir ~/GhostLock/dist/ghostlock-mantis-*
+
+<span class="c"># 4. protected sweep + Settings handler + home (25 s flush wait)</span>
+<span class="p">$</span> firebreak apply -s <span class="ip">192.168.1.50:5555</span> --yes
+
+<span class="c"># 5. reboot, wait ~20 s, prove it</span>
+<span class="p">$</span> firebreak verify -s <span class="ip">192.168.1.50:5555</span>
+<span class="g">PASS  9 passed · 0 warnings · 0 failed</span></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="limits">
+      <div class="wrap">
+        <p class="kicker">Honest limits</p>
+        <h2>What Firebreak is not.</h2>
+        <div class="cards three">
+          <article class="card soft">
+            <h3>Build-specific</h3>
+            <p>One embedded profile today: <code>mantis-ns6711</code> — Fire TV Stick 4K 1st gen, model AFTMM, Fire OS 6.7.1.1 / NS6711.5908, Android 7.1.2 / API 25. Other builds need their own profile JSON based on a <code>scan</code>; say so in an issue and we can add it.</p>
+          </article>
+          <article class="card soft">
+            <h3>Root is flaky and temporary</h3>
+            <p>GhostLock may need a retry, and root lasts until the next reboot. Firebreak waits, polls and reports clearly, but cannot make an exploit more reliable. It never touches bootloader or firmware.</p>
+          </article>
+          <article class="card soft">
+            <h3>Not a firewall or piracy tool</h3>
+            <p>No Pi-hole/DNS automation, no paywalled content, no Amazon APKs or firmware redistributed. App availability is regional — Beeb replaces BBC iPlayer for the UK; edit your profile copy if that is not you.</p>
+          </article>
+        </div>
+        <div class="notice">
+          <strong>Use it on your own devices.</strong> Removing Amazon software and using a temporary-root exploit may void your warranty
+          or breach Amazon's terms of service. Keep your snapshots, read the plan, and never run GhostLock's preloader or downgrade scripts.
+          <a href="https://github.com/keeeaaan/firebreak/blob/main/LICENSE" rel="noopener">MIT licence</a> — no warranty.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-grid">
+      <div class="foot-brand">
+        <img src="assets/logo.svg" alt="" width="42" height="42">
+        <div>
+          <strong>Firebreak</strong>
+          <p>Cut Fire OS loose from Amazon's telemetry.</p>
+        </div>
+      </div>
+      <div class="foot-links">
+        <div>
+          <h4>Project</h4>
+          <a href="https://github.com/keeeaaan/firebreak" rel="noopener">GitHub</a>
+          <a href="https://github.com/keeeaaan/firebreak/releases" rel="noopener">Releases</a>
+          <a href="https://github.com/keeeaaan/firebreak/blob/main/CHANGELOG.md" rel="noopener">Changelog</a>
+          <a href="https://github.com/keeeaaan/firebreak/blob/main/LICENSE" rel="noopener">MIT licence</a>
+        </div>
+        <div>
+          <h4>Docs</h4>
+          <a href="https://github.com/keeeaaan/firebreak/blob/main/docs/how-it-works.md" rel="noopener">How it works</a>
+          <a href="https://github.com/keeeaaan/firebreak/blob/main/docs/profiles.md" rel="noopener">Profiles</a>
+          <a href="https://github.com/keeeaaan/firebreak/blob/main/docs/twinning.md" rel="noopener">Twinning</a>
+          <a href="https://github.com/keeeaaan/firebreak/blob/main/docs/faq.md" rel="noopener">FAQ</a>
+        </div>
+        <div>
+          <h4>Trust</h4>
+          <a href="https://github.com/keeeaaan/firebreak/blob/main/SECURITY.md" rel="noopener">Security policy</a>
+          <a href="https://github.com/keeeaaan/firebreak/blob/main/CONTRIBUTING.md" rel="noopener">Contributing</a>
+          <a href="https://github.com/R0rt1z2/GhostLock" rel="noopener">GhostLock (root, upstream)</a>
+          <a href="https://github.com/blaze237/beeb-android" rel="noopener">Beeb (BBC iPlayer)</a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap foot-base">
+      <span>MIT © 2026 Kian · contains no Amazon proprietary code or APKs</span>
+      <span>Made for Fire TV Stick 4K (1st gen) · <code>mantis</code></span>
+    </div>
+  </footer>
+
+  <a class="skip" href="#main">Back to content</a>
+</body>
+</html>

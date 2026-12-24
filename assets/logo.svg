@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Firebreak logo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#171a22"/>
+      <stop offset="1" stop-color="#0b0d12"/>
+    </linearGradient>
+    <linearGradient id="flame" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#ffd166"/>
+      <stop offset="0.45" stop-color="#ff8a1f"/>
+      <stop offset="1" stop-color="#ef3e1b"/>
+    </linearGradient>
+    <clipPath id="squircle">
+      <rect x="4" y="4" width="120" height="120" rx="30"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#squircle)">
+    <rect x="4" y="4" width="120" height="120" fill="url(#bg)"/>
+    <circle cx="102" cy="26" r="46" fill="#ff6a1a" opacity="0.10"/>
+    <circle cx="24" cy="108" r="40" fill="#ffb020" opacity="0.08"/>
+    <!-- flame -->
+    <path d="M66 15c5 15 25 25 27 48 2 21-11 37-29 37-19 0-33-14-33-33 0-13 8-22 16-31 1 8 5 13 10 16-2-13 0-26 9-37z" fill="url(#flame)"/>
+    <path d="M64 62c8 7 12 14 12 22 0 8-5 14-12 14s-13-6-13-14c0-7 5-13 13-22z" fill="#fff3d6" opacity="0.85"/>
+    <!-- the break -->
+    <path d="M14 90 L112 48" stroke="#0d0f14" stroke-width="13" stroke-linecap="round"/>
+    <path d="M14 90 L112 48" stroke="#ffd166" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 9" opacity="0.9"/>
+    <!-- embers -->
+    <circle cx="101" cy="42" r="3.2" fill="#ffd166"/>
+    <circle cx="108" cy="60" r="2.4" fill="#ff8a1f"/>
+    <circle cx="94" cy="70" r="2" fill="#ffd166" opacity="0.8"/>
+  </g>
+  <rect x="4" y="4" width="120" height="120" rx="30" fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="1.5"/>
+</svg>

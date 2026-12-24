@@ -1,0 +1,31 @@
+name: Feature request / new build profile
+description: Suggest a command, a safety improvement, or support for another Fire TV build
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: For a new build, include `firebreak scan --json` output **with LAN IPs, serials and third-party app names you consider private removed**.
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: Safety considerations
+      description: Does this touch device matching, core_keep, root, the flush wait, or anything that changes a device? How should it stay dry-run by default?
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: This does not involve bundling exploit binaries, Amazon APKs or firmware
+          required: true
+        - label: I removed personal data (IPs, serials, MACs, account/work app details) from anything shared
+          required: true
